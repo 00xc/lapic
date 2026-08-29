@@ -133,9 +133,7 @@ struct Reserved([u32; 4]);
 pub struct ApicId {
 	#[skip]
 	__: B24,
-	pub apic_id: B4,
-	#[skip]
-	__: B4,
+	pub apic_id: B8,
 	#[skip]
 	__: B96,
 }
@@ -147,9 +145,10 @@ pub struct ApicVersion {
 	pub version: u8,
 	#[skip]
 	__: u8,
-	pub max_lvt: B8,
+	pub max_lvt: u8,
+	pub suppression_support: B1,
 	#[skip]
-	__: u8,
+	__: B7,
 	#[skip]
 	__: B96,
 }
@@ -182,7 +181,7 @@ pub struct EndOfInterrupt {
 pub struct LogicalDestination {
 	#[skip]
 	__: B24,
-	pub logical_dst: u8,
+	pub logical_dst: B8,
 	#[skip]
 	__: B96,
 }
@@ -206,7 +205,10 @@ pub struct SpuriousInterruptVector {
 	pub apic_enabled: B1,
 	pub focus_cpu: B1,
 	#[skip]
-	__: B22,
+	__: B2,
+	pub eoi_suppression: B1,
+	#[skip]
+	__: B19,
 	#[skip]
 	__: B96,
 }
@@ -268,7 +270,7 @@ pub struct InterruptCmdLow {
 pub struct InterruptCmdHigh {
 	#[skip]
 	__: B24,
-	pub dst: u8,
+	pub dst: B8,
 	#[skip]
 	__: B96,
 }
@@ -284,9 +286,9 @@ pub struct TimerLVT {
 	#[skip]
 	__: B3,
 	pub mask: B1,
-	pub timer_mode: B1,
+	pub timer_mode: B2,
 	#[skip]
-	__: B14,
+	__: B13,
 	#[skip]
 	__: B96,
 }
